@@ -168,3 +168,16 @@ Default branch `main` at [`bc6937a3ba4a`](https://github.com/hrabanazviking/D-D-
 1. In generate_character, distinguish an intentionally supplied custom race from an unrecognized selected_race before using generic fallback age ranges; test direct non-GUI calls with valid, random, and unknown inputs.
 2. In display_character, order the ability-score labels using a fixed documented sequence rather than imported dictionary insertion order; verify two equivalent dictionaries with different insertion ordering produce the same sheet.
 3. In generate_button_clicked, after successful generation return keyboard focus to the output or a copy control and expose the result through a text status label; check a synthetic keyboard navigation flow.
+
+## 2026-12-28
+
+Default branch `main` at [`3b0e8f9a9414`](https://github.com/hrabanazviking/D-D-5th-Edition-random-Viking-character-generater/tree/3b0e8f9a94140918533582be9ac3b84ab86db7b6); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: norse_character_generator.py.
+
+1. In norse_character_generator.py generate_character, validate that direct-call selected_level is an integer (not bool) in the documented 1–20 domain before any RNG consumption; verify invalid levels do not advance a controlled random stream and valid boundary levels still generate.
+2. In norse_character_generator.py generate_character, separate custom-age selection from a half-provided range even outside the GUI; direct call with only min_age should report the missing paired bound rather than silently use race defaults, and test against complete ranges.
+3. In norse_character_generator.py copy_to_clipboard, avoid copying Tk Text's synthetic trailing newline when the displayed sheet has no trailing newline; compare the exact formatted sheet with clipboard payload through a fake widget.
+4. In norse_character_generator.py generate_button_clicked, retain the last successful immutable character sheet separately from the form error display so invalid regeneration doesn't silently lose work; test successful generation, invalid edit, and restoration without another random draw.
+
+Limitations: Static source review only; no tests run or repository changes.
