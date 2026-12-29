@@ -181,3 +181,17 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: norse_c
 4. In norse_character_generator.py generate_button_clicked, retain the last successful immutable character sheet separately from the form error display so invalid regeneration doesn't silently lose work; test successful generation, invalid edit, and restoration without another random draw.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+## 2026-12-29
+
+Default branch `main` at [`160bda3ebd49`](https://github.com/hrabanazviking/D-D-5th-Edition-random-Viking-character-generater/tree/160bda3ebd4922b535059f3b770dc20275a2f657); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: norse_character_generator.py generation and GUI..
+
+1. In norse_character_generator.py generate_button_clicked, move deliberate Random gender selection into the validated generation call so invalid form submissions never consume a random draw before level/age validation; compare RNG state across invalid and valid entries.
+2. In generate_character, add explicit catalog version metadata to the created record, so a saved character can report which content tables generated it even if the lists change; test the same seed against two fixture catalog versions.
+3. In generate_character, split selected-class spell eligibility from the count formulas by adding a level-aware optional catalog of allowed choices rather than sampling all listed spells at level one; compare two synthetic spell lists with declared minimum levels.
+4. In generate_character, make race age override mode explicit (default or custom) in exported metadata so two identical ages with different input intent remain distinguishable; test generated defaults and equal-ended custom ranges.
+5. In display_character, validate each required textual field's type before concatenation, returning a useful field-specific error for malformed imported records; test an unexpected numeric Appearance field.
+
+Limitations: Static source review only; no tests run or repository changes.
