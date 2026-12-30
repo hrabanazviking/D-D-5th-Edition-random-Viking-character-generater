@@ -195,3 +195,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: norse_c
 5. In display_character, validate each required textual field's type before concatenation, returning a useful field-specific error for malformed imported records; test an unexpected numeric Appearance field.
 
 Limitations: Static source review only; no tests run or repository changes.
+
+
+## 2026-12-30
+
+Default branch `main` at [`a2f2ea536753`](https://github.com/hrabanazviking/D-D-5th-Edition-random-Viking-character-generater/tree/a2f2ea536753bf6ab7964daa474c614e4b10ed34); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: norse_character_generator.py generation/rendering and Tk setup; cumulative ledger; second sample: norse_character_generator.py
+
+1. **norse_character_generator.py generate_ability_scores** — Publish a separate derived ability-modifier map rather than recalculating only CON ad hoc
+   - Payoff: Supports mechanical interoperability with character tools
+   - Check: Table-test scores 3, 10, 18 and negative modifiers.
+2. **norse_character_generator.py generate_character** — Separate randomly sampled background and background story through optional compatibility tags with an explicit no-match fallback
+   - Payoff: Reduces contradictory narrative combinations while retaining randomness
+   - Check: Fixture incompatible and compatible story/background tags.
+3. **norse_character_generator.py generate_character** — Offer optional constrained selections for named skills without changing default random sampling
+   - Payoff: Allows a player to keep a required skill while filling remaining slots
+   - Check: Verify one fixed skill, unique remainder and unsupported choice.
+4. **norse_character_generator.py display_character** — Add an explicit label for empty spellcasting lists when the record's class is a spellcaster
+   - Payoff: Distinguishes intentionally absent spell options from a display omission
+   - Check: Fixture empty known-spellcaster versus non-spellcaster.
+5. **norse_character_generator.py generate_button_clicked** — Bind Return to the same validated generation command except while editing selected text
+   - Payoff: Allows keyboard-only generation without bypassing validation
+   - Check: Synthetic key events in level input and output widget.
+6. **norse_character_generator.py Tk age entry widgets** — Display default age-range hint when a known race is selected, without overriding typed bounds
+   - Payoff: Makes default behavior predictable before generation
+   - Check: Select two race fixtures; custom range remains unchanged.
+7. **norse_character_generator.py header dependency notes** — Remove stale pyperclip installation instructions or explicitly explain Tk clipboard dependency, since clipboard uses Tk root
+   - Payoff: Avoids unnecessary install and misleading setup guidance
+   - Check: Static import audit and documented clipboard invocation agree.
+8. **norse_character_generator.py male_name_prefixes and female_name_prefixes** — Add a vocabulary maintenance report separating Unicode canonical-equivalent spellings from ordinary distinct spellings
+   - Payoff: Protects intended linguistic variety during normalization
+   - Check: Fixture composed/decomposed accented labels and two intentionally different labels.
+9. **norse_character_generator.py gender_dropdown** — Select the default using label lookup rather than hard-coded index 2
+   - Payoff: Keeps default Random behavior if gender options are reordered
+   - Check: Synthetic reordered option list still defaults to Random.
+10. **norse_character_generator.py spellcasting_classes** — Attach optional catalog provenance per class list rather than one undifferentiated table
+   - Payoff: Lets editors identify thematic choices versus mechanical rules reference
+   - Check: Fixture thematic and explicitly sourced class tables.
+
+Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
+
