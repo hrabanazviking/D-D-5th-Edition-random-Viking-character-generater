@@ -236,3 +236,28 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: norse_c
 
 Coverage note: Static source review only; no executions or writes. Ten distinct new proposals; sampled, not exhaustive.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`12eac41ecfaf`](https://github.com/hrabanazviking/D-D-5th-Edition-random-Viking-character-generater/tree/12eac41ecfaf5e8befbea2725376f7499afb51e0); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **norse_character_generator.py generate_button_clicked** — Use a single form parser for validated level and age values returning field-specific issues
+   - Payoff: Makes form decisions testable without Tk
+   - Check: Use mocked invalid age, valid level and empty optional fields.
+2. **norse_character_generator.py copy_to_clipboard** — Add explicit success/failure UI status based on Tk clipboard outcome
+   - Payoff: Provides confirmation to keyboard users
+   - Check: Stub clipboard unavailable and successful copy.
+3. **norse_character_generator.py output_text** — Add adjustable wrapping behavior for long formatted character lines
+   - Payoff: Improves readability on smaller screens
+   - Check: Compare wrapped and unwrapped mock sheet.
+4. **norse_character_generator.py race_dropdown** — Resolve Random option by label instead of fixed position
+   - Payoff: Prevents accidental changed defaults after catalog sorting
+   - Check: Fixture reordered race options.
+5. **norse_character_generator.py generate_button_clicked** — Expose level validation error adjacent to level field instead of only the output area
+   - Payoff: Keeps form context visible
+   - Check: Mock invalid level and corrected input.
+
+Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
