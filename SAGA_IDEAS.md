@@ -261,3 +261,31 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Mock invalid level and corrected input.
 
 Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`23e7538cefd2`](https://github.com/hrabanazviking/D-D-5th-Edition-random-Viking-character-generater/tree/23e7538cefd257142b7905b23c08f8cb45c6b291); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **norse_character_generator.py generate_character** — Equipment role tags: Introduce optional item category metadata and constrain draws by declared campaign equipment profile
+   - Payoff: Makes generated kits coherent while preserving free random mode
+   - Check: Fixture a kit with a required travel item category..
+2. **norse_character_generator.py generate_character** — Language profile: Move fixed proficiency list into an explicit campaign language policy
+   - Payoff: Clarifies thematic versus race-dependent selection
+   - Check: Compare default and a test alternate language profile..
+3. **norse_character_generator.py generate_character** — Distinct trait roles: Allow feature and additional-trait tables to be independently supplied
+   - Payoff: Avoids accidental reuse of same narrative trait in mechanically different slots
+   - Check: Fixture disjoint feature and trait tables..
+4. **norse_character_generator.py generate_character** — Single completed-character receipt: Give returned sheet a stable generation ID separate from character name
+   - Payoff: Allows storing similarly named characters without ambiguity
+   - Check: Generate two fixture sheets with same name and distinct IDs..
+5. **norse_character_generator.py Tk main window** — Keyboard form submission: Bind Enter to validated generation and keep clipboard actions independently focusable
+   - Payoff: Reduces mouse-only interaction
+   - Check: Mock Enter on form fields and assert one generation..
+6. **norse_character_generator.py generate_character** — Equipment list cost separation: Keep equipment catalog labels distinct from optional campaign cost metadata
+   - Payoff: Allows later equipment-budget rules without interpreting text
+   - Check: Fixture unlabeled cost and explicit known cost..
+
+Coverage note: 6 qualifying public proposals; bounded sample, no code changes or tests executed.
